@@ -1,0 +1,6 @@
+Transaction Date,Description,Amount,Account Name,Category
+2024-03-01,TEST FIXTURE ACME Coffee,-4.50,Test Checking,Food & Drink
+03/05/2024,TEST FIXTURE ACME Payroll,"$2,500.00",Test Checking,Income
+03/08/24,TEST FIXTURE ACME Grocer,($86.13),Test Checking,Groceries
+2024/03/12,TEST FIXTURE ACME Transfer,-200.00,Test Savings,Transfers
+2024-03-15,TEST FIXTURE ACME Utilities,-$62.40,Test Checking,Bills

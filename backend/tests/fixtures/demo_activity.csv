@@ -1,0 +1,34 @@
+Transaction Date,Description,Amount,Account Name,Category
+2026-05-01,Northwind Payroll,6200.00,Everyday Checking,Income
+2026-05-02,Harbor Residences,-2100.00,Everyday Checking,Housing
+2026-05-03,Streamly,-15.99,Everyday Checking,Subscriptions
+2026-05-04,TuneBox,-9.99,Everyday Checking,Subscriptions
+2026-05-06,Greenfield Market,-128.40,Everyday Checking,Groceries
+2026-05-12,Metro Transit,-48.00,Everyday Checking,Transport
+2026-05-18,Northwind Coffee,-6.25,Everyday Checking,Food & Drink
+2026-05-22,Utility Grid,-94.12,Everyday Checking,Bills
+2026-06-01,Northwind Payroll,6200.00,Everyday Checking,Income
+2026-06-02,Harbor Residences,-2100.00,Everyday Checking,Housing
+2026-06-03,Streamly,-15.99,Everyday Checking,Subscriptions
+2026-06-04,TuneBox,-9.99,Everyday Checking,Subscriptions
+2026-06-08,Greenfield Market,-141.80,Everyday Checking,Groceries
+2026-06-14,Metro Transit,-48.00,Everyday Checking,Transport
+2026-06-19,Northwind Coffee,-5.80,Everyday Checking,Food & Drink
+2026-06-24,Utility Grid,-97.50,Everyday Checking,Bills
+2026-07-01,Northwind Payroll,6200.00,Everyday Checking,Income
+2026-07-02,Harbor Residences,-2100.00,Everyday Checking,Housing
+2026-07-03,Streamly,-15.99,Everyday Checking,Subscriptions
+2026-07-04,TuneBox,-9.99,Everyday Checking,Subscriptions
+2026-07-09,Greenfield Market,-136.22,Everyday Checking,Groceries
+2026-07-11,Apex Outfitters,-842.00,Everyday Checking,Shopping
+2026-07-16,Metro Transit,-48.00,Everyday Checking,Transport
+2026-07-21,Northwind Coffee,-7.10,Everyday Checking,Food & Drink
+2026-07-26,Utility Grid,-101.40,Everyday Checking,Bills
+2026-08-01,Northwind Payroll,6200.00,Everyday Checking,Income
+2026-08-02,Harbor Residences,-2100.00,Everyday Checking,Housing
+2026-08-03,Streamly,-15.99,Everyday Checking,Subscriptions
+2026-08-04,TuneBox,-9.99,Everyday Checking,Subscriptions
+2026-08-07,Greenfield Market,-152.18,Everyday Checking,Groceries
+2026-08-10,Metro Transit,-48.00,Everyday Checking,Transport
+2026-08-13,Northwind Coffee,-6.40,Everyday Checking,Food & Drink
+2026-08-15,Utility Grid,-99.80,Everyday Checking,Bills

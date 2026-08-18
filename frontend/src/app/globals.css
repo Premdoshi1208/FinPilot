@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   FinPilot AI — design tokens
+   Light-first, institutional fintech. Stripe / Ramp / Mercury / Linear — not neon.
+   ============================================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* --- Backgrounds --- */
+  --bg-app: #f6f7f9;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f3f5f7;
+  --bg-sidebar: #ffffff;
+
+  /* --- Text --- */
+  --text-primary: #111318;
+  --text-secondary: #5b6470;
+  --text-muted: #7b838e;
+  --text-disabled: #b6bcc5;
+
+  /* --- Borders --- */
+  --border-subtle: #e5e7eb;
+  --border-strong: #d0d5dd;
+
+  /* --- Semantic financial --- */
+  --positive: #1a8a5e;
+  --negative: #c93a4a;
+  --warning: #c4851c;
+  --info: #3b7eb8;
+
+  --positive-muted: rgba(26, 138, 94, 0.1);
+  --negative-muted: rgba(201, 58, 74, 0.1);
+  --warning-muted: rgba(196, 133, 28, 0.12);
+  --info-muted: rgba(59, 126, 184, 0.1);
+
+  /* --- Accent / focus --- */
+  --accent: #3d6fe3;
+  --accent-hover: #2f5fd4;
+  --focus-ring: #3d6fe3;
+
+  /* --- Charts --- */
+  --chart-grid: rgba(17, 19, 24, 0.035);
+  --chart-tooltip: #ffffff;
+
+  /* --- Radii --- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* --- Shadows (hairline, professional — no heavy lift) --- */
+  --shadow-xs: 0 1px 2px rgba(17, 19, 24, 0.04);
+  --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.05), 0 1px 3px rgba(17, 19, 24, 0.04);
+  --shadow-md: 0 2px 6px rgba(17, 19, 24, 0.05), 0 4px 12px rgba(17, 19, 24, 0.04);
+  --shadow-lg: 0 4px 10px rgba(17, 19, 24, 0.05), 0 12px 24px rgba(17, 19, 24, 0.05);
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+
+  /* Backward-compatible aliases (create-next-app / Tailwind defaults) */
+  --background: var(--bg-app);
+  --foreground: var(--text-primary);
+}
+
+/* =============================================================================
+   Tailwind v4 theme bridge — utilities: bg-card, text-muted, border-strong, etc.
+   ============================================================================= */
+
+@theme inline {
+  --color-background: var(--bg-app);
+  --color-foreground: var(--text-primary);
+
+  --color-app: var(--bg-app);
+  --color-elevated: var(--bg-elevated);
+  --color-card: var(--bg-card);
+  --color-card-hover: var(--bg-card-hover);
+  --color-sidebar: var(--bg-sidebar);
+
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-disabled: var(--text-disabled);
+
+  --color-border: var(--border-subtle);
+  --color-strong: var(--border-strong);
+
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-positive-muted: var(--positive-muted);
+  --color-negative-muted: var(--negative-muted);
+  --color-warning-muted: var(--warning-muted);
+  --color-info-muted: var(--info-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-ring: var(--focus-ring);
+
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-tooltip: var(--chart-tooltip);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-card: var(--shadow-sm);
+}
+
+/* =============================================================================
+   Base
+   ============================================================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    height: 100%;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--text-primary);
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text-muted) 62%, transparent)
+      transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--text-secondary) 58%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* =============================================================================
+   Reusable utilities (not component layout)
+   ============================================================================= */
+
+@utility panel-glass {
+  background-color: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+@utility panel-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+@utility surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+@utility surface-card-hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+@utility border-subtle {
+  border: 1px solid var(--border-subtle);
+}
+
+@utility border-strong {
+  border: 1px solid var(--border-strong);
+}
+
+@utility text-positive {
+  color: var(--positive);
+}
+
+@utility text-negative {
+  color: var(--negative);
+}
+
+@utility text-muted {
+  color: var(--text-muted);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--text-primary) 0%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-dashboard-grid {
+  background-color: var(--bg-app);
+  background-image:
+    linear-gradient(var(--chart-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility skeleton {
+  background-color: color-mix(in srgb, var(--text-muted) 16%, var(--bg-card));
+  animation: finpilot-skeleton 1.6s var(--ease-out) infinite;
+}
+
+@keyframes finpilot-skeleton {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
